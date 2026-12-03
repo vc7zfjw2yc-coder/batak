@@ -16,3 +16,17 @@ oyunlar/ios/www/
 oyunlar/ios/Oyunlar.xcodeproj/
 oyunlar/ios/Info.plist
 oyunlar/ios/build/
+oyunlar-dosyalari/
+oyunlar/pc/yonetici/
+oyunlar/pc/oyuncu/
+oyunlar/pc/node_modules/
+oyunlar/pc/dist/
+oyunlar/pc/dist-oyuncu/
+oyunlar/android/.gradle/
+oyunlar/android/build/
+oyunlar/android/app/build/
+oyunlar/android/app/src/yonetici/assets/
+oyunlar/android/app/src/oyuncu/assets/
+oyunlar/ios/Yonetici/www/
+oyunlar/ios/Oyuncu/www/
+oyunlar/ios/*/Info.plist

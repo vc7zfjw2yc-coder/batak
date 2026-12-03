@@ -1,0 +1,10 @@
+{
+  "appId": "com.alikiyak.oyunlar.oyuncu",
+  "productName": "Oyunlar Oyuncu",
+  "copyright": "Oyunlar Yöneticisi: Ali Kıyak",
+  "extraMetadata": { "main": "main-oyuncu.js" },
+  "files": ["main.js", "main-oyuncu.js", "yonetici/**", "oyuncu/**"],
+  "directories": { "output": "dist-oyuncu" },
+  "win": { "target": "portable", "icon": "oyuncu/icon-512.png" },
+  "portable": { "artifactName": "Oyunlar-Oyuncu.exe" }
+}

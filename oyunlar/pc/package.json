@@ -1,0 +1,20 @@
+{
+  "name": "oyunlar",
+  "version": "1.0.0",
+  "description": "Oyunlar (Okey + Pişti + Batak) - Oyunlar Yöneticisi: Ali Kıyak",
+  "main": "main.js",
+  "author": "Ali Kıyak",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "com.alikiyak.oyunlar",
+    "productName": "Oyunlar",
+    "copyright": "Oyunlar Yöneticisi: Ali Kıyak",
+    "files": ["main.js", "main-oyuncu.js", "yonetici/**", "oyuncu/**"],
+    "win": { "target": "portable", "icon": "yonetici/icon-512.png" },
+    "portable": { "artifactName": "Oyunlar.exe" }
+  }
+}

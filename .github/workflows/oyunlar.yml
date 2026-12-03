@@ -1,0 +1,88 @@
+name: Oyunlar derle (Okey + Pişti + Batak)
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  topla:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Okey ve Pişti'nin en güncel halini al, üç oyunu topla
+        run: |
+          git clone --depth 1 https://github.com/vc7zfjw2yc-coder/okey1 /tmp/okey
+          git clone --depth 1 https://github.com/vc7zfjw2yc-coder/pisti /tmp/pisti
+          python3 tools/oyunlar_topla.py /tmp/okey /tmp/pisti oyunlar-dosyalari
+      - uses: actions/upload-artifact@v4
+        with:
+          name: oyunlar-dosyalari
+          path: oyunlar-dosyalari
+          retention-days: 1
+
+  apk:
+    needs: topla
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: oyunlar-dosyalari
+          path: oyunlar-dosyalari
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+      - name: Oyunları APK'lara kopyala
+        run: |
+          mkdir -p oyunlar/android/app/src/yonetici/assets oyunlar/android/app/src/oyuncu/assets
+          cp -r oyunlar-dosyalari/yonetici/. oyunlar/android/app/src/yonetici/assets/
+          cp -r oyunlar-dosyalari/oyuncu/. oyunlar/android/app/src/oyuncu/assets/
+      - name: APK'ları derle
+        run: cd oyunlar/android && gradle assembleRelease --no-daemon
+      - run: |
+          cp oyunlar/android/app/build/outputs/apk/yonetici/release/app-yonetici-release.apk Oyunlar.apk
+          cp oyunlar/android/app/build/outputs/apk/oyuncu/release/app-oyuncu-release.apk Oyunlar-Oyuncu.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Oyunlar-Android
+          path: Oyunlar.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Oyunlar-Oyuncu-Android
+          path: Oyunlar-Oyuncu.apk
+
+  exe:
+    needs: topla
+    runs-on: windows-latest
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: oyunlar-dosyalari
+          path: oyunlar/pc
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Paketleri kur
+        working-directory: oyunlar/pc
+        run: npm install --no-audit --no-fund
+      - name: Oyunlar exe
+        working-directory: oyunlar/pc
+        run: npx electron-builder --win portable --x64 --publish never
+      - name: Oyunlar Oyuncu exe
+        working-directory: oyunlar/pc
+        run: npx electron-builder --win portable --x64 --publish never --config electron-builder-oyuncu.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Oyunlar-PC
+          path: oyunlar/pc/dist/Oyunlar.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Oyunlar-Oyuncu-PC
+          path: oyunlar/pc/dist-oyuncu/Oyunlar-Oyuncu.exe

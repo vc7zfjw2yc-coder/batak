@@ -21,10 +21,22 @@ a img{width:min(34vh,150px);height:min(34vh,150px);border-radius:22%;box-shadow:
 <body>
 <h1>Oyunlar</h1>
 <div class="games">
-  <a href="okey/index.html"><img src="okey/icon-512.png" alt="">Okey</a>
+  <a href="okey/index.html" autofocus><img src="okey/icon-512.png" alt="">Okey</a>
   <a href="pisti/index.html"><img src="pisti/icon-512.png" alt="">Pişti</a>
   <a href="batak/index.html"><img src="batak/icon-512.png" alt="">Batak</a>
 </div>
 <div class="credit">Oyunlar Yöneticisi: Ali Kıyak</div>
+<script>
+// Kumanda / klavye: sol-sağ ok ile seç, OK ile aç
+var L = [].slice.call(document.querySelectorAll('.games a'));
+var i = 0; try { i = Math.max(0, Math.min(2, +sessionStorage.getItem('oyunlar_son') || 0)); } catch (e) {}
+L.forEach(function (a, k) { a.addEventListener('click', function () { try { sessionStorage.setItem('oyunlar_son', k); } catch (e) {} }); });
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { i = (i + L.length - 1) % L.length; L[i].focus(); e.preventDefault(); }
+  else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { i = (i + 1) % L.length; L[i].focus(); e.preventDefault(); }
+  else if (e.key === 'Enter' && document.activeElement && document.activeElement.tagName === 'A') { document.activeElement.click(); e.preventDefault(); }
+});
+if (window.matchMedia && !matchMedia('(pointer: coarse)').matches) L[i].focus();
+</script>
 </body>
 </html>

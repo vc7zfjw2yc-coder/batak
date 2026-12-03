@@ -45,7 +45,7 @@ workflows:
 
   # Okey + Pişti + Batak tek uygulamada (ücretsiz Apple hesabında tek yer kaplar)
   oyunlar-ipa:
-    name: Oyunlar IPA (Okey + Pişti + Batak, imzasız)
+    name: Oyunlar IPA (Okey + Pişti + Batak, Yönetici + Oyuncu, imzasız)
     instance_type: mac_mini_m2
     max_build_duration: 30
     environment:
@@ -60,24 +60,25 @@ workflows:
         script: brew install xcodegen
       - name: Üç oyunu topla (Okey ve Pişti kendi repolarından en güncel hali)
         script: |
-          W=oyunlar/ios/www
-          mkdir -p $W/okey $W/pisti $W/batak
-          cp oyunlar/www/index.html $W/
-          cp index.html icon-512.png $W/batak/
           git clone --depth 1 https://github.com/vc7zfjw2yc-coder/okey1 /tmp/okey
           git clone --depth 1 https://github.com/vc7zfjw2yc-coder/pisti /tmp/pisti
-          cp /tmp/okey/index.html /tmp/okey/icon-512.png $W/okey/
-          cp /tmp/pisti/index.html /tmp/pisti/icon-512.png $W/pisti/
-          ls -R $W
+          python3 tools/oyunlar_topla.py /tmp/okey /tmp/pisti /tmp/oyunlar
+          mkdir -p oyunlar/ios/Yonetici/www oyunlar/ios/Oyuncu/www
+          cp -R /tmp/oyunlar/yonetici/. oyunlar/ios/Yonetici/www/
+          cp -R /tmp/oyunlar/oyuncu/. oyunlar/ios/Oyuncu/www/
           cd oyunlar/ios && xcodegen generate
       - name: Derle ve IPA paketle
         script: |
           cd oyunlar/ios
-          xcodebuild -project Oyunlar.xcodeproj -target Oyunlar -configuration Release -sdk iphoneos \
-            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build | tail -20
+          for T in Oyunlar OyunlarOyuncu; do
+            xcodebuild -project Oyunlar.xcodeproj -target "$T" -configuration Release -sdk iphoneos \
+              CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build | tail -20
+          done
           mkdir -p "$CM_BUILD_DIR/out"
           cd build/Release-iphoneos
-          rm -rf Payload && mkdir Payload && cp -R Oyunlar.app Payload/
-          zip -qr "$CM_BUILD_DIR/out/Oyunlar.ipa" Payload
+          for T in Oyunlar OyunlarOyuncu; do
+            rm -rf Payload && mkdir Payload && cp -R "$T.app" Payload/
+            zip -qr "$CM_BUILD_DIR/out/$T.ipa" Payload
+          done
     artifacts:
       - out/*.ipa

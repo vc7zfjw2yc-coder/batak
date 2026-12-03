@@ -45,25 +45,7 @@ class GameViewController: UIViewController, WKUIDelegate, WKNavigationDelegate, 
         for name in ["okeyApp", "pistiApp", "batakApp"] {
             cfg.userContentController.add(self, name: name)
         }
-        // Oyunlardaki kapatma yazılarını "Menüye dön" yap
-        let js = """
-        (function(){
-          function fix(){
-            var b=document.getElementById('bExit'); if(b){ b.title='Menüye dön'; }
-            document.querySelectorAll('#box h2, #box .btn.go, .mgrid button').forEach(function(e){
-              if(e.childNodes.length && /Oyunu kapat/.test(e.innerHTML)) e.innerHTML=e.innerHTML.replace('Oyunu kapat','Menüye dön');
-            });
-            var box=document.getElementById('box');
-            if(box && /kapatılsın mı/.test(box.innerHTML)){
-              box.querySelectorAll('p').forEach(function(p){ p.innerHTML=p.innerHTML.replace('Oyun kapatılsın mı?','Oyunlar menüsüne dönülsün mü?'); });
-              var y=document.getElementById('xYes'); if(y) y.textContent='Menüye dön';
-            }
-          }
-          new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true});
-          fix();
-        })();
-        """
-        cfg.userContentController.addUserScript(WKUserScript(source: js, injectionTime: .atDocumentEnd, forMainFrameOnly: true))
+        // (Kapatma yazıları ve menüye dönüş www/oyunlar.js içinde)
         web = WKWebView(frame: .zero, configuration: cfg)
         web.uiDelegate = self
         web.navigationDelegate = self

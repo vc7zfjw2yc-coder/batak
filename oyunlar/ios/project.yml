@@ -20,12 +20,12 @@ targets:
     platform: iOS
     sources:
       - Sources
-      - Assets.xcassets
-      - path: www
+      - Yonetici/Assets.xcassets
+      - path: Yonetici/www
         type: folder
     info:
-      path: Info.plist
-      properties:
+      path: Yonetici/Info.plist
+      properties: &plist
         CFBundleDisplayName: Oyunlar
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
@@ -49,3 +49,20 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.alikiyak.oyunlar
         PRODUCT_NAME: Oyunlar
+  OyunlarOyuncu:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+      - Oyuncu/Assets.xcassets
+      - path: Oyuncu/www
+        type: folder
+    info:
+      path: Oyuncu/Info.plist
+      properties:
+        <<: *plist
+        CFBundleDisplayName: Oyunlar Oyuncu
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.alikiyak.oyunlar.oyuncu
+        PRODUCT_NAME: OyunlarOyuncu
