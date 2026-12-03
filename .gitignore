@@ -12,3 +12,7 @@ ios/build/
 ios/Batak.xcodeproj/
 ios/Yonetici/Info.plist
 ios/Oyuncu/Info.plist
+oyunlar/ios/www/
+oyunlar/ios/Oyunlar.xcodeproj/
+oyunlar/ios/Info.plist
+oyunlar/ios/build/
