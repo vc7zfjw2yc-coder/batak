@@ -1,0 +1,10 @@
+{
+  "appId": "com.alikiyak.batak.oyuncu",
+  "productName": "Batak Oyuncu",
+  "copyright": "Batak Yöneticisi: Ali Kıyak",
+  "extraMetadata": { "main": "main-oyuncu.js" },
+  "files": ["main.js", "main-oyuncu.js", "index.html", "manifest.json", "icon-180.png", "icon-512.png", "oyuncu/**"],
+  "directories": { "output": "dist-oyuncu" },
+  "win": { "target": "portable", "icon": "oyuncu/icon-512.png" },
+  "portable": { "artifactName": "Batak-Oyuncu.exe" }
+}
